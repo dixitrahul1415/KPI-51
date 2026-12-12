@@ -1,0 +1,33 @@
+{
+	"name": "DS_Git_csv",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_git",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"source_path": {
+				"type": "string"
+			},
+			"source_table": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation",
+				"relativeUrl": {
+					"value": "@dataset().source_path",
+					"type": "Expression"
+				}
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
