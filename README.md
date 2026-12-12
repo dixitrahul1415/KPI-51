@@ -1,1 +1,1 @@
-this repo is for caresync project
+this is for training project
