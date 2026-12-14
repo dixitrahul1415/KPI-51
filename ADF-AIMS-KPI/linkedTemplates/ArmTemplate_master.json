@@ -11,6 +11,14 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'LS_SQL'"
 		},
+		"LS_datalake_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_datalake'"
+		},
+		"LS_AzureDatabricks_accessToken": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accessToken' of 'LS_AzureDatabricks'"
+		},
 		"LS_SQL_properties_typeProperties_server": {
 			"type": "string",
 			"defaultValue": "sanofiaims.database.windows.net"
@@ -23,9 +31,17 @@
 			"type": "string",
 			"defaultValue": "Sanofi"
 		},
+		"LS_datalake_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://staimskpi.dfs.core.windows.net/"
+		},
 		"LS_git_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://raw.githubusercontent.com/"
+		},
+		"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "1214-182202-jrtscejf"
 		},
 		"containerUri": {
 			"type": "string",
@@ -57,6 +73,12 @@
 					"LS_SQL_password": {
 						"value": "[parameters('LS_SQL_password')]"
 					},
+					"LS_datalake_accountKey": {
+						"value": "[parameters('LS_datalake_accountKey')]"
+					},
+					"LS_AzureDatabricks_accessToken": {
+						"value": "[parameters('LS_AzureDatabricks_accessToken')]"
+					},
 					"LS_SQL_properties_typeProperties_server": {
 						"value": "[parameters('LS_SQL_properties_typeProperties_server')]"
 					},
@@ -66,8 +88,14 @@
 					"LS_SQL_properties_typeProperties_userName": {
 						"value": "[parameters('LS_SQL_properties_typeProperties_userName')]"
 					},
+					"LS_datalake_properties_typeProperties_url": {
+						"value": "[parameters('LS_datalake_properties_typeProperties_url')]"
+					},
 					"LS_git_properties_typeProperties_url": {
 						"value": "[parameters('LS_git_properties_typeProperties_url')]"
+					},
+					"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('LS_AzureDatabricks_properties_typeProperties_existingClusterId')]"
 					}
 				}
 			},
