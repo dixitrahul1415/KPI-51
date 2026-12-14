@@ -214,7 +214,7 @@
 				}
 			},
 			{
-				"name": "Notebook1",
+				"name": "Silver",
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
