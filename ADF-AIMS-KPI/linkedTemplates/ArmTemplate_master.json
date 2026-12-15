@@ -7,6 +7,10 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "ADF-AIMS-KPI"
 		},
+		"LS_AzureDatabricks_accessToken": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accessToken' of 'LS_AzureDatabricks'"
+		},
 		"LS_SQL_password": {
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'LS_SQL'"
@@ -15,9 +19,9 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_datalake'"
 		},
-		"LS_AzureDatabricks_accessToken": {
-			"type": "secureString",
-			"metadata": "Secure string for 'accessToken' of 'LS_AzureDatabricks'"
+		"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "1214-182202-jrtscejf"
 		},
 		"LS_SQL_properties_typeProperties_server": {
 			"type": "string",
@@ -38,10 +42,6 @@
 		"LS_git_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://raw.githubusercontent.com/"
-		},
-		"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
-			"type": "string",
-			"defaultValue": "1214-182202-jrtscejf"
 		},
 		"containerUri": {
 			"type": "string",
@@ -70,14 +70,17 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
+					"LS_AzureDatabricks_accessToken": {
+						"value": "[parameters('LS_AzureDatabricks_accessToken')]"
+					},
 					"LS_SQL_password": {
 						"value": "[parameters('LS_SQL_password')]"
 					},
 					"LS_datalake_accountKey": {
 						"value": "[parameters('LS_datalake_accountKey')]"
 					},
-					"LS_AzureDatabricks_accessToken": {
-						"value": "[parameters('LS_AzureDatabricks_accessToken')]"
+					"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('LS_AzureDatabricks_properties_typeProperties_existingClusterId')]"
 					},
 					"LS_SQL_properties_typeProperties_server": {
 						"value": "[parameters('LS_SQL_properties_typeProperties_server')]"
@@ -93,9 +96,6 @@
 					},
 					"LS_git_properties_typeProperties_url": {
 						"value": "[parameters('LS_git_properties_typeProperties_url')]"
-					},
-					"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
-						"value": "[parameters('LS_AzureDatabricks_properties_typeProperties_existingClusterId')]"
 					}
 				}
 			},

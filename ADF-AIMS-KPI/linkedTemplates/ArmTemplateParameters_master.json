@@ -5,14 +5,17 @@
 		"factoryName": {
 			"value": "ADF-AIMS-KPI"
 		},
+		"LS_AzureDatabricks_accessToken": {
+			"value": ""
+		},
 		"LS_SQL_password": {
 			"value": ""
 		},
 		"LS_datalake_accountKey": {
 			"value": ""
 		},
-		"LS_AzureDatabricks_accessToken": {
-			"value": ""
+		"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"value": "1214-182202-jrtscejf"
 		},
 		"LS_SQL_properties_typeProperties_server": {
 			"value": "sanofiaims.database.windows.net"
@@ -28,9 +31,6 @@
 		},
 		"LS_git_properties_typeProperties_url": {
 			"value": "https://raw.githubusercontent.com/"
-		},
-		"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
-			"value": "1214-182202-jrtscejf"
 		},
 		"containerUri": {
 			"value": ""
