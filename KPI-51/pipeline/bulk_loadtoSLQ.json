@@ -17,7 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
-						"sqlReaderQuery": "select * from control_schema.control_table where destination_table != 'JML_data'",
+						"sqlReaderQuery": "select * from control_schema.control_table where destination_table = 'JML_data'",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
