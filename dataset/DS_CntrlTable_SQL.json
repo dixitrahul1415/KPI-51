@@ -1,0 +1,16 @@
+{
+	"name": "DS_CntrlTable_SQL",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "ctrl",
+			"table": "config"
+		}
+	}
+}
