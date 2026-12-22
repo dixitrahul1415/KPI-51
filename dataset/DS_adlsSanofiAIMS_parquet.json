@@ -1,0 +1,34 @@
+{
+	"name": "DS_adlsSanofiAIMS_parquet",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_adls_sanofi",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"Target_Schema": {
+				"type": "string"
+			},
+			"Target_Table": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": {
+					"value": "@dataset().Target_Table",
+					"type": "Expression"
+				},
+				"fileSystem": {
+					"value": "@dataset().Target_Schema",
+					"type": "Expression"
+				}
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}
