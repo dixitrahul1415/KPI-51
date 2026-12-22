@@ -1,0 +1,10 @@
+{
+	"name": "AzureKeyVault_sanofiaims",
+	"properties": {
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://kvaimssanofi.vault.azure.net/"
+		}
+	}
+}
