@@ -63,6 +63,17 @@
 							"typeProperties": {
 								"source": {
 									"type": "AzureSqlSource",
+									"sqlReaderStoredProcedureName": "[ctrl].[GenerateCleanQuery]",
+									"storedProcedureParameters": {
+										"SchemaName": {
+											"type": "String",
+											"value": "@item().Source_Schema"
+										},
+										"TableName": {
+											"type": "String",
+											"value": "@item().Source_Table"
+										}
+									},
 									"queryTimeout": "02:00:00",
 									"partitionOption": "None"
 								},
