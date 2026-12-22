@@ -1,0 +1,23 @@
+{
+	"name": "AzureSqlDatabase1",
+	"properties": {
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "sanofiaims.database.windows.net",
+			"database": "Sanofi_AIMS",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "Sanofi",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "AzureKeyVault_sanofiaims",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "Sanofi-db-pass"
+			}
+		}
+	}
+}
