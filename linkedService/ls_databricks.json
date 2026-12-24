@@ -1,0 +1,17 @@
+{
+	"name": "ls_databricks",
+	"properties": {
+		"annotations": [],
+		"type": "AzureDatabricks",
+		"typeProperties": {
+			"domain": "https://adb-7405617230222734.14.azuredatabricks.net",
+			"authentication": "MSI",
+			"workspaceResourceId": "/subscriptions/db416b28-30ff-408b-925a-7cc68112cb60/resourceGroups/rg_sanofi_aims/providers/Microsoft.Databricks/workspaces/databricks-sanofiaims",
+			"newClusterNodeType": "Standard_D4_v2",
+			"newClusterNumOfWorker": "1",
+			"newClusterVersion": "18.x-scala2.13",
+			"clusterOption": "Fixed",
+			"newClusterInitScripts": []
+		}
+	}
+}
