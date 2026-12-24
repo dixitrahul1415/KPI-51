@@ -48,93 +48,11 @@
 					},
 					"activities": [
 						{
-							"name": "CD_Source_Bronze",
-							"description": "Coping data from source to bronze",
-							"type": "Copy",
-							"dependsOn": [],
-							"policy": {
-								"timeout": "0.12:00:00",
-								"retry": 2,
-								"retryIntervalInSeconds": 30,
-								"secureOutput": false,
-								"secureInput": false
-							},
-							"userProperties": [],
-							"typeProperties": {
-								"source": {
-									"type": "AzureSqlSource",
-									"sqlReaderStoredProcedureName": "[ctrl].[GenerateCleanQuery]",
-									"storedProcedureParameters": {
-										"SchemaName": {
-											"type": "String",
-											"value": "@item().Source_Schema"
-										},
-										"TableName": {
-											"type": "String",
-											"value": "@item().Source_Table"
-										}
-									},
-									"queryTimeout": "02:00:00",
-									"partitionOption": "None"
-								},
-								"sink": {
-									"type": "ParquetSink",
-									"storeSettings": {
-										"type": "AzureBlobFSWriteSettings"
-									},
-									"formatSettings": {
-										"type": "ParquetWriteSettings"
-									}
-								},
-								"enableStaging": false,
-								"translator": {
-									"type": "TabularTranslator",
-									"typeConversion": true,
-									"typeConversionSettings": {
-										"allowDataTruncation": true,
-										"treatBooleanAsNumber": false
-									}
-								}
-							},
-							"inputs": [
-								{
-									"referenceName": "DS_SourceTables_SQL",
-									"type": "DatasetReference",
-									"parameters": {
-										"schema_name": {
-											"value": "@item().Source_Schema",
-											"type": "Expression"
-										},
-										"table_name": {
-											"value": "@item().Source_Table",
-											"type": "Expression"
-										}
-									}
-								}
-							],
-							"outputs": [
-								{
-									"referenceName": "DS_adlsSanofiAIMS_parquet",
-									"type": "DatasetReference",
-									"parameters": {
-										"Target_Schema": {
-											"value": "@item().Target_Schema",
-											"type": "Expression"
-										},
-										"Target_Table": {
-											"value": "@item().Target_Table",
-											"type": "Expression"
-										}
-									}
-								}
-							]
-						},
-						{
 							"name": "update_success",
 							"type": "SqlServerStoredProcedure",
 							"dependsOn": [
 								{
-									"activity": "CD_Source_Bronze",
+									"activity": "If Condition1",
 									"dependencyConditions": [
 										"Succeeded"
 									]
@@ -174,7 +92,7 @@
 							"type": "SqlServerStoredProcedure",
 							"dependsOn": [
 								{
-									"activity": "CD_Source_Bronze",
+									"activity": "If Condition1",
 									"dependencyConditions": [
 										"Failed"
 									]
@@ -207,6 +125,298 @@
 							"linkedServiceName": {
 								"referenceName": "AzureSqlDatabase1",
 								"type": "LinkedServiceReference"
+							}
+						},
+						{
+							"name": "If Condition1",
+							"type": "IfCondition",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"expression": {
+									"value": "@equals(item().Load_Type,'incremental_load' )",
+									"type": "Expression"
+								},
+								"ifFalseActivities": [
+									{
+										"name": "cd_fullLoad",
+										"type": "Copy",
+										"dependsOn": [],
+										"policy": {
+											"timeout": "0.12:00:00",
+											"retry": 1,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "AzureSqlSource",
+												"sqlReaderStoredProcedureName": "[ctrl].[GenerateCleanQuery]",
+												"storedProcedureParameters": {
+													"SchemaName": {
+														"type": "String",
+														"value": {
+															"value": "@item().Source_Schema",
+															"type": "Expression"
+														}
+													},
+													"TableName": {
+														"type": "String",
+														"value": {
+															"value": "@item().Source_Table",
+															"type": "Expression"
+														}
+													}
+												},
+												"queryTimeout": "02:00:00",
+												"partitionOption": "None"
+											},
+											"sink": {
+												"type": "ParquetSink",
+												"storeSettings": {
+													"type": "AzureBlobFSWriteSettings"
+												},
+												"formatSettings": {
+													"type": "ParquetWriteSettings"
+												}
+											},
+											"enableStaging": false,
+											"translator": {
+												"type": "TabularTranslator",
+												"typeConversion": true,
+												"typeConversionSettings": {
+													"allowDataTruncation": true,
+													"treatBooleanAsNumber": false
+												}
+											}
+										},
+										"inputs": [
+											{
+												"referenceName": "DS_SourceTables_SQL",
+												"type": "DatasetReference",
+												"parameters": {
+													"schema_name": "@item().Source_Schema",
+													"table_name": {
+														"value": "@item().Source_Table",
+														"type": "Expression"
+													}
+												}
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "DS_adlsSanofiAIMS_parquet",
+												"type": "DatasetReference",
+												"parameters": {
+													"Target_Schema": {
+														"value": "@item().Target_Schema",
+														"type": "Expression"
+													},
+													"Target_Table": {
+														"value": "@item().Target_Table",
+														"type": "Expression"
+													}
+												}
+											}
+										]
+									}
+								],
+								"ifTrueActivities": [
+									{
+										"name": "CD_incremental",
+										"description": "Coping data from source to bronze",
+										"type": "Copy",
+										"dependsOn": [
+											{
+												"activity": "Lookup_NewWatermark",
+												"dependencyConditions": [
+													"Succeeded"
+												]
+											}
+										],
+										"policy": {
+											"timeout": "0.12:00:00",
+											"retry": 2,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "AzureSqlSource",
+												"sqlReaderStoredProcedureName": "[ctrl].[GenerateCleanQuery]",
+												"storedProcedureParameters": {
+													"LastWatermark": {
+														"type": "DateTime",
+														"value": {
+															"value": "@item().Last_Watermark_Value",
+															"type": "Expression"
+														}
+													},
+													"SchemaName": {
+														"type": "String",
+														"value": {
+															"value": "@item().Source_Schema",
+															"type": "Expression"
+														}
+													},
+													"TableName": {
+														"type": "String",
+														"value": "@item().Source_Table"
+													},
+													"WatermarkColumn": {
+														"type": "String",
+														"value": {
+															"value": "@item().WatermarkColumn",
+															"type": "Expression"
+														}
+													}
+												},
+												"queryTimeout": "02:00:00",
+												"partitionOption": "None"
+											},
+											"sink": {
+												"type": "ParquetSink",
+												"storeSettings": {
+													"type": "AzureBlobFSWriteSettings"
+												},
+												"formatSettings": {
+													"type": "ParquetWriteSettings"
+												}
+											},
+											"enableStaging": false,
+											"translator": {
+												"type": "TabularTranslator",
+												"typeConversion": true,
+												"typeConversionSettings": {
+													"allowDataTruncation": true,
+													"treatBooleanAsNumber": false
+												}
+											}
+										},
+										"inputs": [
+											{
+												"referenceName": "DS_SourceTables_SQL",
+												"type": "DatasetReference",
+												"parameters": {
+													"schema_name": {
+														"value": "@item().Source_Schema",
+														"type": "Expression"
+													},
+													"table_name": {
+														"value": "@item().Source_Table",
+														"type": "Expression"
+													}
+												}
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "DS_adlsSanofiAIMS_parquet",
+												"type": "DatasetReference",
+												"parameters": {
+													"Target_Schema": {
+														"value": "@item().Target_Schema",
+														"type": "Expression"
+													},
+													"Target_Table": {
+														"value": "@item().Target_Table",
+														"type": "Expression"
+													}
+												}
+											}
+										]
+									},
+									{
+										"name": "update_values",
+										"type": "SqlServerStoredProcedure",
+										"dependsOn": [
+											{
+												"activity": "CD_incremental",
+												"dependencyConditions": [
+													"Succeeded"
+												]
+											}
+										],
+										"policy": {
+											"timeout": "0.12:00:00",
+											"retry": 1,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"storedProcedureName": "[ctrl].[Update_Load_Details]",
+											"storedProcedureParameters": {
+												"Config_ID": {
+													"value": {
+														"value": "@item().Config_ID",
+														"type": "Expression"
+													},
+													"type": "Int32"
+												},
+												"NewWatermark": {
+													"value": {
+														"value": "@activity('Lookup_NewWatermark').output.firstRow.NewWatermark",
+														"type": "Expression"
+													},
+													"type": "DateTime"
+												},
+												"SourceRowCount": {
+													"value": {
+														"value": "@activity('CD_incremental').output.rowsRead",
+														"type": "Expression"
+													},
+													"type": "Int64"
+												},
+												"TargetRowCount": {
+													"value": {
+														"value": "@activity('CD_incremental').output.rowsCopied",
+														"type": "Expression"
+													},
+													"type": "Int64"
+												}
+											}
+										},
+										"linkedServiceName": {
+											"referenceName": "AzureSqlDatabase1",
+											"type": "LinkedServiceReference"
+										}
+									},
+									{
+										"name": "Lookup_NewWatermark",
+										"type": "Lookup",
+										"dependsOn": [],
+										"policy": {
+											"timeout": "0.12:00:00",
+											"retry": 0,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "AzureSqlSource",
+												"sqlReaderQuery": "SELECT\n    MAX(\n        TRY_CONVERT(DATE, [On-Boarding Start Date], 105)\n    ) AS NewWatermark\nFROM dbo.JML_data;",
+												"queryTimeout": "02:00:00",
+												"partitionOption": "None"
+											},
+											"dataset": {
+												"referenceName": "DS_SourceTables_SQL",
+												"type": "DatasetReference",
+												"parameters": {
+													"schema_name": "dbo",
+													"table_name": "JML_data"
+												}
+											}
+										}
+									}
+								]
 							}
 						}
 					]
